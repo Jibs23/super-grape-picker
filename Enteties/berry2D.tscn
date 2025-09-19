@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bongq1x7f4i5t"]
+
+[ext_resource type="Script" uid="uid://d36jjm1egtoqy" path="res://Scripts/Berry2D.gd" id="1_511mx"]
+[ext_resource type="Texture2D" uid="uid://cvx1gj33j3qlf" path="res://Sprites/icon.svg" id="2_morfh"]
+[ext_resource type="Shape2D" uid="uid://d0wevmyknyefv" path="res://col_cap_berry.tres" id="3_ybbrf"]
+
+[node name="Berry2D" type="RigidBody2D" node_paths=PackedStringArray("sprite", "hitBox") groups=["toBeCollected"]]
+collision_layer = 2
+collision_mask = 15
+can_sleep = false
+freeze = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp = 0.5
+angular_damp = 1.0
+script = ExtResource("1_511mx")
+sprite = NodePath("Sprite2D")
+hitBox = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://d36jjm1egtoqy"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.296875, 0.125)
+texture = ExtResource("2_morfh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = ExtResource("3_ybbrf")

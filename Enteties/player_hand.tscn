@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://3kdd4xq6x328"]
+
+[ext_resource type="Script" uid="uid://dbqy1lpq467g8" path="res://Scripts/player_hand.gd" id="1_f485r"]
+[ext_resource type="Texture2D" uid="uid://cvx1gj33j3qlf" path="res://Sprites/icon.svg" id="2_caj4m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f485r"]
+radius = 49.162994
+
+[node name="PlayerHand" type="Node2D" node_paths=PackedStringArray("sprite", "pickArea", "holdingArea")]
+position = Vector2(0, 1)
+script = ExtResource("1_f485r")
+sprite = NodePath("Hand")
+pickArea = NodePath("PickArea")
+holdingArea = NodePath("HoldingArea")
+metadata/_custom_type_script = "uid://dbqy1lpq467g8"
+
+[node name="Hand" type="Sprite2D" parent="."]
+texture = ExtResource("2_caj4m")
+centered = false
+
+[node name="PickArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickArea"]
+shape = SubResource("CircleShape2D_f485r")
+
+[node name="HoldingArea" type="Node2D" parent="."]
+
+[connection signal="body_shape_entered" from="PickArea" to="." method="_on_pick_area_body_shape_entered"]
+[connection signal="body_shape_exited" from="PickArea" to="." method="_on_pick_area_body_shape_exited"]
+[connection signal="input_event" from="PickArea" to="." method="_on_pick_area_input_event"]
