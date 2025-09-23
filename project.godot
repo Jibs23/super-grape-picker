@@ -21,6 +21,7 @@ config/icon="res://Sprites/icon.svg"
 GetNodes="*res://Scripts/get_nodes.gd"
 Utils="*res://utils.gd"
 Levels="*res://level_manager.gd"
+Audio="*res://Scripts/audio.gd"
 
 [display]
 
@@ -59,6 +60,7 @@ basket_p2={
 2d_physics/layer_2="Pickable"
 2d_physics/layer_3="scoringArea"
 2d_physics/layer_4="solid"
+2d_physics/layer_9="pullable"
 
 [rendering]
 

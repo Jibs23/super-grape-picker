@@ -1,39 +1,29 @@
-extends RigidBody2D
+@abstract
+@icon("res://Sprites/Icons/icon_pickable.png")
 
 ## An abstract class for objects that can be picked up by the player and interact with physics.
-class_name PickableObject2D
+class_name PickableObject2D extends PickableEntity2D
 
-var activated: bool = false
-var hand = GetNodes.nodes["playerHand"]
 var objtMan = GetNodes.nodes["objectManager"]
-var beingHeld:
-	get: return hand.heldObject == self as bool
 @export var sprite: Sprite2D
-@export var hitBox: CollisionShape2D
 @export var maxVelocity: float = 1000.0
-
 
 signal hit_ground
 signal hit_solid
 signal hit_object
-signal picked_up
-signal dropped
-signal unfrozen
-signal mouseHover(isHover: bool)
 
-var signals:Dictionary = {
+var addedSignals: Dictionary = {
 	hit_ground: "_on_hit_ground",
 	hit_solid: "_on_hit_solid",
 	hit_object: "_on_hit_object",
-	picked_up: "_on_picked_up",
-	dropped: "_on_dropped",
-	mouseHover: "_on_mouseHover",
-	body_shape_entered: "_on_body_shape_entered",
-	unfrozen: "_on_unfrozen"
 }
 
-func _init():
-	Utils.add_signals_from_dictionary(self, signals, self)
+## Called by the parrentclass to do any additional setup after being added to the scene. Should always be used in the _ready function.
+func _setup():
+	super() # call the parent class's _setup method
+	
+	freeze = startFrozen
+	Utils.add_signals_from_dictionary(self, addedSignals, self)
 	var keepOnScreen = KeepOnScreen2D.new()
 	add_child(keepOnScreen)
 
@@ -44,7 +34,6 @@ func _calculate_physics():
 	if !activated or freeze: return
 	if linear_velocity.length() > maxVelocity:
 		linear_velocity = linear_velocity.normalized() * maxVelocity
-
 
 func _on_body_shape_entered(_body_rid: RID, body: Node, _body_shape_index: int, _local_shape_index: int) -> void:
 	if body is PickableObject2D:
@@ -75,21 +64,3 @@ func _on_hit_solid() -> void:
 func _on_hit_object() -> void:
 	pass
 
-## When the object is picked up by the player.
-func _on_picked_up() -> void:
-	pass
-
-## When the object is dropped by the player, after being picked up.
-func _on_dropped() -> void:
-	pass
-
-
-
-## When the mouse's pick area is hovering over the object.
-func _on_mouseHover(isHover: bool) -> void:
-	if beingHeld: 
-		hitBox.debug_color = Color("#00ff0059")
-	elif isHover:
-		hitBox.debug_color = Color("#0064d5a9")
-	else:
-		hitBox.debug_color = Color("#0099b36b")

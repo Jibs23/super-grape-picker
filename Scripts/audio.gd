@@ -1,5 +1,14 @@
-extends Node
+@icon("res://Sprites/Icons/icon_sound.png")
+class_name AudioManager extends Node
 
-func _init():
-	GetNodes.add_node(self, "audio")
-	
+func play_sound():
+	pass
+
+func stop_sound():
+	pass
+
+func play_music():
+	pass
+
+func stop_music():
+	pass

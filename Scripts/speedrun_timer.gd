@@ -1,3 +1,4 @@
+@icon("res://Sprites/Icons/icon_time.png")
 extends Label
 class_name SpeedrunTimer
 

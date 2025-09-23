@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxqvlwche08q2"]
+
+[ext_resource type="Script" uid="uid://dleotd6v5wwrd" path="res://Scripts/pullable.gd" id="1_fnpt6"]
+[ext_resource type="Texture2D" uid="uid://cvx1gj33j3qlf" path="res://Sprites/icon.svg" id="2_5102r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnpt6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ws6n"]
+
+[node name="Lever2d" type="AnimatableBody2D"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Base" type="Sprite2D" parent="."]
+position = Vector2(0, -17.000002)
+scale = Vector2(0.703125, 0.28125)
+texture = ExtResource("2_5102r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_fnpt6")
+disabled = true
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+node_a = NodePath("..")
+node_b = NodePath("../Pullable")
+bias = 0.9
+angular_limit_lower = -0.5235988
+angular_limit_upper = 0.5235988
+
+[node name="Pullable" type="RigidBody2D" parent="." node_paths=PackedStringArray("hitBox")]
+position = Vector2(0, -100)
+collision_layer = 2
+collision_mask = 10
+gravity_scale = 0.1
+can_sleep = false
+freeze_mode = 1
+max_contacts_reported = 1
+linear_damp = 10.291
+script = ExtResource("1_fnpt6")
+hitBox = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://dleotd6v5wwrd"
+
+[node name="Sprite2D" type="Sprite2D" parent="Pullable"]
+scale = Vector2(0.1875, 0.1875)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pullable"]
+shape = SubResource("CircleShape2D_4ws6n")

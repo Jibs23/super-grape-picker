@@ -1,3 +1,4 @@
+@icon("res://Sprites/Icons/icon_square.png")
 extends Node2D
 class_name Stage2D
 

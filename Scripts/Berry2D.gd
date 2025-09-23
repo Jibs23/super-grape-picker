@@ -10,3 +10,5 @@ func _on_hit_ground() -> void:
 func splat():
 	isSplat = true
 
+func _ready():
+	_setup()

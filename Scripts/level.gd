@@ -1,3 +1,4 @@
+
 class_name Level2D extends Node2D
 
 @export var collectedCount: int:
@@ -31,7 +32,6 @@ func _ready():
 
 func level_start():
 	emit_signal("level_started")
-
 
 func level_complete():
 	emit_signal("level_completed")

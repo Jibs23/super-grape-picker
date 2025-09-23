@@ -1,6 +1,5 @@
 [gd_scene load_steps=14 format=3 uid="uid://d28f1lr8mwi6h"]
 
-[ext_resource type="Script" uid="uid://cjlqohtlebgnr" path="res://Scripts/audio.gd" id="1_4fvoq"]
 [ext_resource type="PackedScene" uid="uid://3kdd4xq6x328" path="res://Enteties/player_hand.tscn" id="1_ks8bf"]
 [ext_resource type="PackedScene" uid="uid://drkr76613fwp" path="res://Enteties/player_basket_2d.tscn" id="2_en6ey"]
 [ext_resource type="Script" uid="uid://5xm5xa4ngiay" path="res://Scripts/stage.gd" id="2_i6tnv"]
@@ -9,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bj5okxbicv4gv" path="res://Scripts/level.gd" id="4_en6ey"]
 [ext_resource type="Script" uid="uid://bjq81tg635i21" path="res://Scripts/speedrun_timer.gd" id="4_jh6f7"]
 [ext_resource type="Script" uid="uid://chhtpbytxkg48" path="res://Scripts/scoreLabel.gd" id="5_vsxsq"]
+[ext_resource type="PackedScene" uid="uid://cxqvlwche08q2" path="res://Enteties/lever2D.tscn" id="6_vsxsq"]
 [ext_resource type="PackedScene" uid="uid://bongq1x7f4i5t" path="res://Enteties/berry2D.tscn" id="7_vsxsq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vsxsq"]
@@ -33,14 +33,6 @@ pointDefault = NodePath("../Stage2D/BasketMarkers/Marker2D_Default")
 script = ExtResource("2_i6tnv")
 metadata/_custom_type_script = "uid://5xm5xa4ngiay"
 
-[node name="levelContainer2D" type="Node2D" parent="Stage2D"]
-script = ExtResource("3_vroh5")
-metadata/_custom_type_script = "uid://de1en4w55rrxu"
-
-[node name="Level2D" type="Node2D" parent="Stage2D/levelContainer2D"]
-script = ExtResource("4_en6ey")
-metadata/_custom_type_script = "uid://bj5okxbicv4gv"
-
 [node name="BasketMarkers" type="Node2D" parent="Stage2D"]
 
 [node name="Marker2D1" type="Marker2D" parent="Stage2D/BasketMarkers"]
@@ -51,6 +43,31 @@ position = Vector2(860, 480)
 
 [node name="Marker2D_Default" type="Marker2D" parent="Stage2D/BasketMarkers"]
 position = Vector2(480, 480)
+
+[node name="PickableObject_Manager2D" type="Node" parent="Stage2D"]
+script = ExtResource("2_iyqkj")
+metadata/_custom_type_script = "uid://dtxqv34lxxgps"
+
+[node name="Berry2D" parent="Stage2D/PickableObject_Manager2D" instance=ExtResource("7_vsxsq")]
+position = Vector2(353, 113)
+
+[node name="Berry2D2" parent="Stage2D/PickableObject_Manager2D" instance=ExtResource("7_vsxsq")]
+position = Vector2(901, 75)
+startFrozen = true
+
+[node name="Berry2D3" parent="Stage2D/PickableObject_Manager2D" instance=ExtResource("7_vsxsq")]
+position = Vector2(253, 278)
+
+[node name="levelContainer2D" type="Node2D" parent="Stage2D"]
+script = ExtResource("3_vroh5")
+metadata/_custom_type_script = "uid://de1en4w55rrxu"
+
+[node name="Level2D" type="Node2D" parent="Stage2D/levelContainer2D"]
+script = ExtResource("4_en6ey")
+metadata/_custom_type_script = "uid://bj5okxbicv4gv"
+
+[node name="Lever2d" parent="Stage2D/levelContainer2D/Level2D" instance=ExtResource("6_vsxsq")]
+position = Vector2(701, 246)
 
 [node name="Ground" type="StaticBody2D" parent="Stage2D" groups=["Ground", "Solid"]]
 collision_layer = 8
@@ -77,31 +94,22 @@ shape = SubResource("RectangleShape2D_jmdus")
 position = Vector2(997, 279.25)
 shape = SubResource("RectangleShape2D_jmdus")
 
-[node name="PickableObject_Manager2D" type="Node" parent="Stage2D"]
-script = ExtResource("2_iyqkj")
-metadata/_custom_type_script = "uid://dtxqv34lxxgps"
-
-[node name="Berry2D" parent="Stage2D/PickableObject_Manager2D" instance=ExtResource("7_vsxsq")]
-position = Vector2(353, 113)
-
-[node name="Berry2D2" parent="Stage2D/PickableObject_Manager2D" instance=ExtResource("7_vsxsq")]
-position = Vector2(559, 239)
-
-[node name="Berry2D3" parent="Stage2D/PickableObject_Manager2D" instance=ExtResource("7_vsxsq")]
-position = Vector2(253, 278)
-
-[node name="UI" type="Node" parent="Stage2D"]
+[node name="UI" type="Control" parent="Stage2D"]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="Stage2D/UI"]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 400.0
-offset_top = -265.0
-offset_right = 476.0
-offset_bottom = -229.0
+offset_left = 877.0
+offset_top = 6.0
+offset_right = 953.0
+offset_bottom = 42.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -114,6 +122,7 @@ script = ExtResource("4_jh6f7")
 metadata/_custom_type_script = "uid://bjq81tg635i21"
 
 [node name="PanelContainer2" type="PanelContainer" parent="Stage2D/UI"]
+layout_mode = 0
 offset_left = 897.0
 offset_top = 46.0
 offset_right = 953.0
@@ -126,8 +135,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("5_vsxsq")
 metadata/_custom_type_script = "uid://chhtpbytxkg48"
-
-[node name="Audio" type="Node" parent="."]
-script = ExtResource("1_4fvoq")
 
 [connection signal="object_in_basket" from="PlayerBasket2D" to="Stage2D/PickableObject_Manager2D" method="_on_object_in_basket"]

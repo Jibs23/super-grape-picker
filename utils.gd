@@ -1,3 +1,4 @@
+@icon("res://Sprites/Icons/icon_gear.png")
 extends Node
 class_name Utilities
 
